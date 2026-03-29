@@ -1,0 +1,313 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif);background:var(--color-background-tertiary,#f5f5f3);color:var(--color-text-primary,#1a1a1a);font-size:15px;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:2rem 1.5rem}
+.cover{background:#e8660a;border-radius:16px;padding:2.5rem 2rem;margin-bottom:2rem;color:#fff}
+.cover h1{font-size:26px;font-weight:500;margin-bottom:8px}
+.cover p{font-size:14px;opacity:.85}
+.cover .meta{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.2rem;font-size:13px;opacity:.9}
+.toc{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2rem}
+.toc h2{font-size:15px;font-weight:500;margin-bottom:12px;color:var(--color-text-secondary)}
+.toc ol{padding-left:1.2rem}
+.toc li{font-size:14px;padding:3px 0}
+.toc a{color:#e8660a;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.section{background:var(--color-background-primary,#fff);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1.75rem;margin-bottom:1.5rem}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section-num{width:32px;height:32px;background:#e8660a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.section h2{font-size:18px;font-weight:500}
+.ss-link{display:block;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:14px 18px;margin-bottom:8px;text-decoration:none;color:#e8660a;font-size:14px;transition:background .15s}
+.ss-link:hover{background:var(--color-background-primary)}
+.ss-group{margin-bottom:1.25rem}
+h3{font-size:15px;font-weight:500;margin:1.2rem 0 0.5rem}
+ul,ol{padding-left:1.3rem;margin:0.5rem 0}
+li{font-size:14px;padding:2px 0;line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0.75rem 0}
+.tag{font-size:12px;padding:3px 10px;border-radius:20px;font-weight:500}
+.tag-orange{background:#fff0e6;color:#b84d00}
+.tag-blue{background:#e6f1fb;color:#185fa5}
+.tag-green{background:#eaf3de;color:#3b6d11}
+.tag-gray{background:#f1efe8;color:#5f5e5a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0.75rem 0}
+.card-sm{background:var(--color-background-secondary,#f8f8f6);border-radius:8px;padding:0.85rem 1rem;border:0.5px solid var(--color-border-tertiary)}
+.card-sm .label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.card-sm .val{font-size:22px;font-weight:500;color:#e8660a}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:0.75rem 0}
+th{background:var(--color-background-secondary,#f8f8f6);padding:8px 12px;text-align:left;font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary)}
+td{padding:8px 12px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-direction:column;gap:4px;margin:0.75rem 0}
+.flow-item{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--color-background-secondary,#f8f8f6);border-radius:8px;font-size:14px}
+.flow-num{width:22px;height:22px;background:#e8660a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.flow-arrow{text-align:center;color:#e8660a;font-size:14px;line-height:1;margin:-2px 0;margin-left:10px}
+.priority-section{margin:0.75rem 0}
+.priority-label{font-size:12px;font-weight:500;padding:4px 10px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.must{background:#fff0e6;color:#b84d00}
+.should{background:#e6f1fb;color:#185fa5}
+.nice{background:#eaf3de;color:#3b6d11}
+.highlight-box{background:#fff8f3;border-left:3px solid #e8660a;border-radius:0 8px 8px 0;padding:10px 14px;margin:0.75rem 0;font-size:14px;color:var(--color-text-secondary)}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+
+<div class="cover">
+  <h1>BayPack 競合調査レポート</h1>
+  <p>eBay返品管理サービス — 機能分析 &amp; 競合開発への提案</p>
+  <div class="meta">
+    <span>調査日：2026年3月29日</span>
+    <span>対象：baypack-rp.com</span>
+    <span>スクリーンショット：11枚</span>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">サービス概要</a></li>
+    <li><a href="#s2">ビジネスフロー</a></li>
+    <li><a href="#s3">返送依頼機能</a></li>
+    <li><a href="#s4">US商品管理機能</a></li>
+    <li><a href="#s5">発送依頼機能（オーダー選択）</a></li>
+    <li><a href="#s52">発送依頼機能（発送詳細・見積もり）</a></li>
+    <li><a href="#s6">タスク管理</a></li>
+    <li><a href="#s7">設定・管理機能</a></li>
+    <li><a href="#s8">まとめ・競合分析ポイント</a></li>
+  </ol>
+</div>
+
+<div class="section" id="s1">
+  <div class="section-header"><div class="section-num">1</div><h2>サービス概要</h2></div>
+  <div class="tags">
+    <span class="tag tag-orange">日本語UI対応</span>
+    <span class="tag tag-orange">Chatwork連携</span>
+    <span class="tag tag-gray">複数アカウント管理</span>
+    <span class="tag tag-gray">チーム利用対応</span>
+  </div>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-top:10px">eBayで販売した商品に対して返品リクエスト・クレームが発生した際、バイヤーからの返送品をアメリカの倉庫で受け取り、検品・保管・日本への再発送までを一元管理するサービス。日本人eBayセラーを主なターゲットとし、複数アカウント・チーム運用を前提とした設計になっている。</p>
+
+</div>
+
+<div class="section" id="s2">
+  <div class="section-header"><div class="section-num">2</div><h2>ビジネスフロー</h2></div>
+  <div class="flow">
+    <div class="flow-item"><div class="flow-num">1</div><div><strong style="font-weight:500">返品リクエスト発生</strong> — eBayからBayPackへ自動連携</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">2</div><div><strong style="font-weight:500">返送依頼作成</strong> — JPラベル作成またはUS返送依頼をワンクリックで実行</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">3</div><div><strong style="font-weight:500">バイヤーが返送</strong> — 追跡番号で状況確認。期限超過は赤字で警告</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">4</div><div><strong style="font-weight:500">US倉庫に到着・検品</strong> — 写真（9〜11枚）・動画撮影。サイズ・重量を3段階で計測</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">5</div><div><strong style="font-weight:500">セラーに通知・確認</strong> — タスク管理・Chatwork・メールで通知。セラーが「確認済み」に変更</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">6</div><div><strong style="font-weight:500">発送依頼（オーダー選択）</strong> — どのeBayオーダーに紐付けて発送するかを選択</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">7</div><div><strong style="font-weight:500">発送詳細・見積もり確認</strong> — 発送業者・配送方法を選択し見積もりを確認して確定</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">8</div><div><strong style="font-weight:500">月次請求</strong> — ドル・円両建てで月次請求</div></div>
+  </div>
+</div>
+
+<div class="section" id="s3">
+  <div class="section-header"><div class="section-num">3</div><h2>返送依頼機能</h2></div>
+  <div class="ss-group">
+    <a class="ss-link" href="https://drive.google.com/file/d/1UCNND0UHosu3hSxptoOxsx1heIvCxm0W/view?usp=sharing">📸 スクリーンショットを見る：返送依頼一覧画面</a>
+  </div>
+  <h3>主要機能</h3>
+  <ul>
+    <li>複数eBayアカウントを横断した案件の一元管理</li>
+    <li>バイヤー名・リターンID・商品名での検索</li>
+    <li>「USバイヤー以外を表示」「同梱返品する」のON/OFFトグルフィルター</li>
+    <li>eBay以外のプラットフォームの商品も管理可能</li>
+  </ul>
+  <h3>一覧表示項目</h3>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>商品</td><td>サムネイル画像 + 商品名</td></tr>
+    <tr><td>eBayアカウント</td><td>アイコン付きで識別しやすく表示</td></tr>
+    <tr><td>バイヤー国</td><td>国旗アイコンで直感的に把握（CA/US/GB/FR/AU/KR等）</td></tr>
+    <tr><td>Order no. / リターンID</td><td>クリックでeBayページへ遷移</td></tr>
+    <tr><td>リクエスト日</td><td>ソート可能</td></tr>
+    <tr><td>状態</td><td>対応期限付き・期限切れは赤字で警告表示</td></tr>
+  </table>
+  <div class="highlight-box">対応期限切れの案件を赤字で強調表示することで、見落としを防ぐUX設計が優れている。</div>
+  <div class="tags">
+    <span class="tag tag-orange">JPラベル作成</span>
+    <span class="tag tag-blue">US返送依頼</span>
+  </div>
+</div>
+
+<div class="section" id="s4">
+  <div class="section-header"><div class="section-num">4</div><h2>US商品管理機能</h2></div>
+  <div class="ss-group">
+    <a class="ss-link" href="https://drive.google.com/file/d/19vnkuukI4sJF7Pd8zK78x6aSRB_NHj0n/view?usp=sharing">📸 スクリーンショットを見る：US商品管理一覧</a>
+    <a class="ss-link" href="https://drive.google.com/file/d/1hpGCuQSr3hljoaeoGUWOS9JZDXAOZKKP/view?usp=drive_link">📸 スクリーンショットを見る：商品詳細（Brother Printer・保管中）</a>
+    <a class="ss-link" href="https://drive.google.com/file/d/1WW2mkbVzTpQIzEB-xBiXq0SOfhyDdkfR/view?usp=sharing">📸 スクリーンショットを見る：商品詳細（COACH Bag・保管中）</a>
+  </div>
+  <h3>ステータスタブ管理</h3>
+  <div class="tags">
+    <span class="tag tag-gray">すべて</span>
+    <span class="tag tag-orange">返品進行中 28</span>
+    <span class="tag tag-orange">保管中 40</span>
+    <span class="tag tag-blue">発送進行中 1</span>
+    <span class="tag tag-green">完了</span>
+    <span class="tag tag-gray">キャンセル済</span>
+    <span class="tag tag-gray">問い合わせ 0</span>
+  </div>
+  <h3>商品詳細画面の構成</h3>
+  <table>
+    <tr><th>セクション</th><th>内容</th></tr>
+    <tr><td>商品情報</td><td>BayPack管理番号・セラーSKU・商品名・申告価格・コンディション</td></tr>
+    <tr><td>写真・動画</td><td>検品写真9〜11枚・一括ダウンロード・開封動画タブ</td></tr>
+    <tr><td>返送情報</td><td>バイヤー名・Order no.・追跡番号・依頼日・到着日</td></tr>
+    <tr><td>パッケージ情報</td><td>依頼時 / 到着時 / 保管時の3段階でサイズ・重量を記録</td></tr>
+    <tr><td>料金情報</td><td>返送・オプション・保管・発送の明細 + 合計（ドル表示）</td></tr>
+    <tr><td>MEMO</td><td>セラーが自由に使えるメモ欄</td></tr>
+    <tr><td>チームチャット</td><td>メンバー間コメント・「他のメンバーに通知」チェックボックス</td></tr>
+  </table>
+  <div class="highlight-box">3段階パッケージ計測（依頼時・到着時・保管時）は商品の状態変化を証拠として残せるため、eBayクレーム対応に直接活用できる重要な機能。</div>
+</div>
+
+<div class="section" id="s5">
+  <div class="section-header"><div class="section-num">5</div><h2>発送依頼機能（オーダー選択）</h2></div>
+  <div class="ss-group">
+    <a class="ss-link" href="https://drive.google.com/file/d/16dj4serXriKnkB2v9EvJFXEq0KvpYW04/view?usp=sharing">📸 スクリーンショットを見る：発送依頼（オーダー選択）画面</a>
+  </div>
+  <h3>フロー</h3>
+  <ol style="font-size:14px;padding-left:1.3rem">
+    <li>US商品管理一覧から「発送依頼」ボタンをクリック</li>
+    <li>発送する商品情報を確認（BayPack管理番号・商品名・申告価格）</li>
+    <li>eBayオーダー一覧から紐付けるオーダーをラジオボタンで選択</li>
+    <li>次のステップ（発送詳細・見積もり）へ進む</li>
+  </ol>
+  <h3>eBayオーダー選択画面の表示項目</h3>
+  <ul>
+    <li>商品画像・商品名・セラーSKU・eBayアカウント</li>
+    <li>バイヤー国（国旗）・バイヤー名</li>
+    <li>オーダー情報（注文番号 + 発送期限）</li>
+    <li>配送先住所（フル住所）</li>
+  </ul>
+  <div class="highlight-box">同じSKUの商品が複数オーダーに存在する場合でも正確に紐付けできる。発送期限も明示されているため優先順位が一目でわかる。</div>
+</div>
+
+<div class="section" id="s52">
+  <div class="section-header"><div class="section-num">5-2</div><h2>発送依頼機能（発送詳細・見積もり）</h2></div>
+  <div class="ss-group">
+    <a class="ss-link" href="https://drive.google.com/file/d/1TQFOuxaojvxQYvO7L1ul2kd5E7koLQMf/view?usp=drive_link">📸 スクリーンショットを見る：発送詳細入力・見積もり画面</a>
+  </div>
+  <h3>主要機能</h3>
+  <ul>
+    <li>発送業者・配送方法の選択</li>
+    <li>発送前の見積もり確認（送料・保険料・手数料の内訳）</li>
+    <li>申告価格・梱包サイズ・重量の入力・確認</li>
+    <li>内容確認後に発送を確定できる安心設計</li>
+  </ul>
+  <div class="highlight-box">オーダー選択→発送詳細→見積もり確認→発送確定という段階的なフローにより、誤発送や料金の意図しない確定を防止できる。</div>
+</div>
+
+<div class="section" id="s6">
+  <div class="section-header"><div class="section-num">6</div><h2>タスク管理</h2></div>
+  <div class="ss-group">
+    <a class="ss-link" href="https://drive.google.com/file/d/1jNI03L3aeMDRXmNH1dH_wajKzc1pg4Mr/view?usp=sharing">📸 スクリーンショットを見る：タスク管理画面</a>
+  </div>
+  <p style="font-size:14px;color:var(--color-text-secondary)">BayPack倉庫スタッフからセラーへのアクション要求を通知・管理する双方向ワークフロー機能。</p>
+  <div class="flow">
+    <div class="flow-item"><div class="flow-num">1</div><div>倉庫スタッフが検品完了 → タスクが自動生成</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">2</div><div>セラーに通知（アプリ内・メール・Chatwork）</div></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item"><div class="flow-num">3</div><div>セラーが「確認済みにする」リンクをクリック → タスク完了</div></div>
+  </div>
+  <div class="highlight-box">「商品未確認」ステータスをピンク色で警告表示。「対応中以外も表示」で完了済みタスクも確認可能。</div>
+</div>
+
+<div class="section" id="s7">
+  <div class="section-header"><div class="section-num">7</div><h2>設定・管理機能</h2></div>
+  <div class="ss-group">
+    <a class="ss-link" href="https://drive.google.com/file/d/1esYhcdWWRWpzwalM2OWhJtT3n8XB8rx-/view?usp=sharing">📸 スクリーンショットを見る：eBayアカウント管理</a>
+    <a class="ss-link" href="https://drive.google.com/file/d/17Sigc6IyNgLQeXQbckvJAcNotPI4XHDO/view?usp=sharing">📸 スクリーンショットを見る：メンバー管理</a>
+    <a class="ss-link" href="https://drive.google.com/file/d/1zXpzKY6ptTgwceEThQXnYDS25b1ohg3e/view?usp=sharing">📸 スクリーンショットを見る：通知設定</a>
+    <a class="ss-link" href="https://drive.google.com/file/d/1S4LUxkZz15SG8VCgkvzGJsHSnjvl8uu-/view?usp=sharing">📸 スクリーンショットを見る：料金確認</a>
+  </div>
+  <h3>eBayアカウント管理</h3>
+  <ul>
+    <li>複数アカウント連携（調査時4アカウント登録）</li>
+    <li>送り主名設定（発送ラベルの差出人名）</li>
+    <li>API連携の期限日時を表示・期限切れ前に再連携可能</li>
+    <li>操作：追加・再連携・削除</li>
+  </ul>
+  <h3>メンバー管理</h3>
+  <ul>
+    <li>チームメンバーを名前・メールアドレスで登録</li>
+    <li>商品詳細のチームチャットと連動</li>
+    <li>チーム・法人利用を前提とした設計</li>
+  </ul>
+  <h3>通知設定（3チャンネル）</h3>
+  <table>
+    <tr><th>チャンネル</th><th>設定内容</th></tr>
+    <tr><td>BayPack（アプリ内）</td><td>ON/OFFトグル</td></tr>
+    <tr><td>メール</td><td>ON/OFFトグル + メールアドレス設定</td></tr>
+    <tr><td>Chatwork</td><td>ON/OFFトグル + APIトークン + 通知先グループチャット選択</td></tr>
+  </table>
+  <div class="highlight-box">Chatwork連携は日本のeBayセラーに特化した差別化機能。チームの特定グループチャットへ自動通知できる。</div>
+  <h3>料金確認（月次）</h3>
+  <table>
+    <tr><th>年月</th><th>金額（ドル）</th><th>金額（円）</th></tr>
+    <tr><td>2026年03月</td><td>$347.87</td><td>¥56,584</td></tr>
+    <tr><td>2026年02月</td><td>$464.07</td><td>¥73,368</td></tr>
+    <tr><td>2026年01月</td><td>$765.16</td><td>¥122,544</td></tr>
+    <tr><td>2025年12月</td><td>$99.24</td><td>¥15,805</td></tr>
+  </table>
+</div>
+
+<div class="section" id="s8">
+  <div class="section-header"><div class="section-num">8</div><h2>まとめ・競合分析ポイント</h2></div>
+  <h3>BayPackの強み（SEへの提案ポイント）</h3>
+  <table>
+    <tr><th>#</th><th>機能・特徴</th><th>提案ポイント</th></tr>
+    <tr><td>1</td><td>複数eBayアカウント一元管理</td><td>切り替え不要で全案件を一覧。複数アカウントを持つセラーに最重要</td></tr>
+    <tr><td>2</td><td>3段階パッケージ計測</td><td>依頼時・到着時・保管時の記録。トラブル時の証拠として機能</td></tr>
+    <tr><td>3</td><td>検品写真・動画</td><td>複数写真 + 開封動画。一括ダウンロード。クレーム対応に活用</td></tr>
+    <tr><td>4</td><td>料金の完全透明化</td><td>返送・保管・発送の各費用を明細表示。ドル・円両建て</td></tr>
+    <tr><td>5</td><td>Chatwork連携</td><td>日本セラー向け差別化機能。チーム全体への通知が可能</td></tr>
+    <tr><td>6</td><td>タスク管理（双方向）</td><td>倉庫スタッフ⇔セラー間の確認フロー。「確認済み」で業務完結</td></tr>
+    <tr><td>7</td><td>段階的な発送確定フロー</td><td>オーダー選択→詳細入力→見積もり確認→確定。誤発送を防止</td></tr>
+    <tr><td>8</td><td>対応期限の可視化</td><td>期限切れを赤字で警告。優先順位が一目でわかる</td></tr>
+    <tr><td>9</td><td>チーム機能</td><td>メンバー管理 + チャット + 通知の三位一体。法人運用に対応</td></tr>
+    <tr><td>10</td><td>保管日数の可視化</td><td>日数をリアルタイム表示。長期保管コストを意識させる設計</td></tr>
+  </table>
+  <h3 style="margin-top:1.5rem">競合サービス開発における優先実装推奨機能</h3>
+  <div class="priority-section">
+    <div class="priority-label must">Must Have（必須）</div>
+    <ul>
+      <li>複数eBayアカウント一元管理</li>
+      <li>返品リクエストの自動取得・一覧表示</li>
+      <li>検品写真の撮影・管理・ダウンロード</li>
+      <li>料金の透明化・明細表示</li>
+      <li>ステータス管理（返品進行中→保管中→発送進行中→完了）</li>
+    </ul>
+  </div>
+  <div class="priority-section" style="margin-top:0.75rem">
+    <div class="priority-label should">Should Have（重要）</div>
+    <ul>
+      <li>3段階パッケージ計測（依頼時・到着時・保管時）</li>
+      <li>タスク管理（双方向ワークフロー）</li>
+      <li>段階的な発送確定フロー（オーダー選択→見積もり→確定）</li>
+      <li>対応期限の可視化・警告</li>
+      <li>Chatwork / Slack等の外部通知連携</li>
+    </ul>
+  </div>
+  <div class="priority-section" style="margin-top:0.75rem">
+    <div class="priority-label nice">Nice to Have（差別化）</div>
+    <ul>
+      <li>開封動画の撮影・管理</li>
+      <li>チームメンバー管理 + チームチャット</li>
+      <li>月次料金確認（ドル・円両建て）</li>
+      <li>eBay以外のプラットフォーム対応</li>
+      <li>エクスポート機能（CSV等）</li>
+    </ul>
+  </div>
+</div>
+
+</div>
